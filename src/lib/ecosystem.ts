@@ -14,11 +14,11 @@ export const HUE_PIE_CONTACT = {
 } as const;
 
 export const ECOSYSTEM_URLS = {
-  mainPortfolio: import.meta.env.VITE_MAIN_PORTFOLIO_URL || "http://localhost:3000",
-  wallConcepts: import.meta.env.VITE_WALL_CONCEPTS_URL || "http://localhost:5173",
-  ceilingConcepts: import.meta.env.VITE_CEILING_CONCEPTS_URL || "http://localhost:5174",
-  flooringConcepts: import.meta.env.VITE_FLOORING_CONCEPTS_URL || "http://localhost:5175",
-  mirrorConcepts: import.meta.env.VITE_MIRROR_CONCEPTS_URL || "http://localhost:5176",
+  mainPortfolio: import.meta.env.VITE_MAIN_PORTFOLIO_URL || "https://hue-and-pie.vercel.app",
+  wallConcepts: import.meta.env.VITE_WALL_CONCEPTS_URL || "https://hue-and-pie-wall-revamp.vercel.app",
+  ceilingConcepts: import.meta.env.VITE_CEILING_CONCEPTS_URL || "https://hue-pie-ceiling.vercel.app",
+  flooringConcepts: import.meta.env.VITE_FLOORING_CONCEPTS_URL || "https://hue-pie-flooring.vercel.app",
+  mirrorConcepts: import.meta.env.VITE_MIRROR_CONCEPTS_URL || "https://hue-pie-mirroring.vercel.app",
 } as const;
 
 export const ALL_VERTICALS = [
