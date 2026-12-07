@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, BookmarkCheck, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Menu, X, ArrowUpRight, ExternalLink } from "lucide-react";
 import { ECOSYSTEM_URLS } from "@/lib/ecosystem";
 
 export type PageView = "home" | "explore" | "detail" | "about" | "contact";
@@ -7,14 +7,12 @@ export type PageView = "home" | "explore" | "detail" | "about" | "contact";
 interface HeaderProps {
   activeView: PageView;
   onNavigate: (view: PageView) => void;
-  selectedCount: number;
   onOpenEnquiryModal: () => void;
 }
 
 export function Header({
   activeView,
   onNavigate,
-  selectedCount,
   onOpenEnquiryModal,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -86,18 +84,6 @@ export function Header({
           <button
             type="button"
             onClick={onOpenEnquiryModal}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-white/30 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors cursor-pointer"
-          >
-            <BookmarkCheck className="w-3.5 h-3.5 text-[#C9A97A]" />
-            <span className="hidden sm:inline">Selected</span>
-            <span className="px-1.5 py-0.5 rounded-full bg-[#C9A97A] text-[#2B2230] text-[10px] font-bold leading-none">
-              {selectedCount}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenEnquiryModal}
             className="hidden sm:inline-flex btn-gold-cta px-4 sm:px-5 py-2.5 text-xs font-bold"
           >
             <span>Request an Enquiry</span>
@@ -139,7 +125,7 @@ export function Header({
             }}
             className="btn-gold-cta w-full py-3.5 text-sm font-bold"
           >
-            <span>Request an Enquiry ({selectedCount} selected)</span>
+            <span>Request an Enquiry</span>
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>

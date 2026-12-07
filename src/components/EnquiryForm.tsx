@@ -1,17 +1,14 @@
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Mail, MessageSquare, Phone, Send, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, MessageSquare, Phone, Send } from "lucide-react";
 import { HUE_PIE_CONTACT, submitVerticalEnquiry } from "@/lib/ecosystem";
-import type { FlooringDesignConcept } from "@/data/floorings";
 
 interface EnquiryFormProps {
-  selectedDesigns: FlooringDesignConcept[];
-  onRemoveDesign: (slug: string) => void;
+  focusDesignName?: string;
   activeCategoryLabel?: string;
 }
 
 export function EnquiryForm({
-  selectedDesigns,
-  onRemoveDesign,
+  focusDesignName,
   activeCategoryLabel = "Flooring Solutions",
 }: EnquiryFormProps) {
   const [name, setName] = useState("");
@@ -26,8 +23,6 @@ export function EnquiryForm({
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const selectedNames = selectedDesigns.map((d) => `${d.name} (${d.categoryName})`);
-
   const combinedRequirements = [
     roomsAndArea ? `Rooms / Approx. Area: ${roomsAndArea}` : "",
     requirements,
@@ -35,7 +30,7 @@ export function EnquiryForm({
     .filter(Boolean)
     .join(" | ");
 
-  const whatsappText = `Hi Hue & Pie (Flooring Solutions), I would like to request a quote / site visit.\nName: ${name || "Not provided"}\nPhone: ${phone || "Not provided"}\nLocation: ${location || "Not provided"}\nRooms / Area: ${roomsAndArea || "Not specified"}\nSelected Finishes: ${selectedNames.join(", ") || "General flooring consultation"}\nVisit Preference: ${visitPreference}\nNotes: ${requirements || "None"}`;
+  const whatsappText = `Hi Hue & Pie (Flooring Solutions), I would like to request a quote / site visit.\nName: ${name || "Not provided"}\nPhone: ${phone || "Not provided"}\nLocation: ${location || "Not provided"}\nRooms / Area: ${roomsAndArea || "Not specified"}\nDesign Reference: ${focusDesignName || "General flooring consultation"}\nVisit Preference: ${visitPreference}\nNotes: ${requirements || "None"}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +47,7 @@ export function EnquiryForm({
         location,
         vertical: "Flooring Solutions",
         category: activeCategoryLabel,
-        selectedDesigns: selectedNames,
+        selectedDesigns: focusDesignName ? [focusDesignName] : [],
         visitPreference,
         requirements: combinedRequirements,
         sourceWebsite: "Flooring Solutions by Hue & Pie",
@@ -107,36 +102,12 @@ export function EnquiryForm({
         </h3>
       </div>
 
-      {/* Selected Designs List */}
-      <div className="p-4 rounded-2xl bg-[#F3ECDD]/70 border border-[#E3D9C6]">
-        <div className="text-xs font-bold uppercase tracking-wider text-[#664465] mb-2">
-          Selected Flooring Styles ({selectedDesigns.length})
+      {focusDesignName && (
+        <div className="px-4 py-2.5 rounded-2xl bg-[#F3ECDD]/70 border border-[#E3D9C6] text-xs text-[#2B2230]">
+          <span className="font-bold uppercase tracking-wider text-[#664465] mr-2">Design Reference:</span>
+          <span className="font-medium">{focusDesignName}</span>
         </div>
-        {selectedDesigns.length === 0 ? (
-          <p className="text-xs text-[#6B5F6B]">
-            No specific flooring styles selected yet. Select finishes from the gallery or submit your room details below.
-          </p>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {selectedDesigns.map((d) => (
-              <span
-                key={d.slug}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#E3D9C6] text-xs font-medium text-[#2B2230]"
-              >
-                <span>{d.name}</span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveDesign(d.slug)}
-                  aria-label={`Remove ${d.name}`}
-                  className="text-[#6B5F6B] hover:text-red-600 cursor-pointer"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-      </div>
+      )}
 
       {errorMsg && (
         <div className="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs space-y-2">
